@@ -1,0 +1,15 @@
+{
+  "name": "attn",
+  "version": "1.0.0",
+  "description": "Draft, schedule, and publish social posts from an agent.",
+  "author": {
+    "name": "attn",
+    "email": "support@attnx.io"
+  },
+  "homepage": "https://docs.attnx.io/mcp-server",
+  "repository": "https://github.com/Ryan-Ray-Martin/attnx-plugin",
+  "license": "MIT",
+  "keywords": ["social", "calendar", "mcp", "publishing"],
+  "logo": "assets/logo.svg",
+  "mcpServers": "./mcp.json"
+}
