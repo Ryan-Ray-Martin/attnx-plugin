@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "attn",
-  "version": "1.0.0",
-  "description": "Draft, schedule, and publish social posts from Claude, ChatGPT, Cursor, and other agents.",
+  "version": "1.1.0",
+  "description": "Draft, schedule, and publish social posts, and send conversions, from Claude, ChatGPT, Cursor, and other agents.",
   "author": {
     "name": "attn",
     "email": "support@attnx.io",
@@ -11,13 +11,13 @@
   "homepage": "https://docs.attnx.io/mcp-server",
   "repository": "https://github.com/Ryan-Ray-Martin/attnx-plugin",
   "license": "MIT",
-  "keywords": ["social", "calendar", "mcp", "publishing"],
+  "keywords": ["social", "calendar", "mcp", "publishing", "conversions"],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "attn",
-        "shortDescription": "A social calendar for your agent.",
-        "longDescription": "Connect attn so an agent can read the calendar, save drafts, and publish only when you ask. You write with the agent. attn stores, schedules, and publishes through each network's official API.",
+        "shortDescription": "A social calendar and conversions for your agent.",
+        "longDescription": "Connect attn so an agent can read the calendar, save drafts, and publish only when you ask. On Pro it can also set up conversion tracking and send sales to ad platforms.",
         "developerName": "attn",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],
@@ -26,7 +26,8 @@
         "termsOfServiceURL": "https://attnx.io/terms",
         "defaultPrompt": [
           "Read my brand brief and calendar in attn, then draft one post for each open slot this week.",
-          "Use attn to show how my accounts grew in the last 30 days."
+          "Use attn to show how my accounts grew in the last 30 days.",
+          "Set up attn conversions for my site, then send one test purchase."
         ],
         "brandColor": "#8AB0FF",
         "composerIcon": "./assets/icon.png",
