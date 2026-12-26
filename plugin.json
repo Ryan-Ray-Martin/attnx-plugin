@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "attn",
-  "version": "1.1.0",
-  "description": "Draft, schedule, and publish social posts, and send conversions, from Claude, ChatGPT, Cursor, and other agents.",
+  "version": "1.2.0",
+  "description": "Draft, schedule, and publish social posts, answer comments, and send conversions, from Claude, ChatGPT, Cursor, and other agents.",
   "author": {
     "name": "attn",
     "email": "support@attnx.io",
@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "attn",
         "shortDescription": "A social calendar and conversions for your agent.",
-        "longDescription": "Connect attn so an agent can read the calendar, save drafts, and publish only when you ask. On Pro it can also set up conversion tracking and send sales to ad platforms.",
+        "longDescription": "Connect attn so an agent can read the calendar, save drafts, answer comments and messages, and publish only when you ask. On Pro it can also set up conversion tracking and send sales to ad platforms.",
         "developerName": "attn",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],
