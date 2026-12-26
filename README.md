@@ -1,6 +1,6 @@
 # attn
 
-Connect an agent to the attn social calendar and conversions. The agent writes the copy. attn stores, schedules, publishes, and measures posts through each network's official API. On Pro, it also records sales and leads and forwards them to ad platforms.
+Connect an agent to the attn social calendar and conversions. The agent writes the copy. attn stores, schedules, publishes, and measures posts, and answers comments, through each network's official API. On Pro, it also records sales and leads and forwards them to ad platforms.
 
 MCP server: `https://attnx.io/api/mcp` (Streamable HTTP). Sign in with OAuth when the app asks. No local install.
 
@@ -28,6 +28,17 @@ Calendar:
 - `write-my-brand-brief`
 - `review-my-growth`
 - `reuse-my-best-post`
+- `find-my-best-posts`
+
+Comments and messages (Bluesky, Mastodon, YouTube):
+
+- `answer-my-comments`
+- `answer-my-messages`
+- `set-up-comment-automations`
+
+Developers:
+
+- `set-up-webhooks`
 
 Conversions API:
 
