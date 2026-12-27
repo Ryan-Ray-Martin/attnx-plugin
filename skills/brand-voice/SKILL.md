@@ -6,7 +6,7 @@ description: Build a falsifiable SaaS voice profile from the site, docs, and rec
 # Brand voice
 
 1. If `./brand/brand.yaml` exists, read it. If it is missing, offer `start-here` first.
-2. Read the homepage, docs, changelog, pricing, and recent attn posts (`list_calendar`, `get_item`) when attn is connected.
+2. Read the homepage, docs, changelog, pricing, and recent attn posts (`list_calendar`, `get_item`) when attn is connected. Use the agent's fetch first. If `FIRECRAWL_API_KEY` is set, Firecrawl can read full pages. See `TOOLS.md`.
 3. Extract only what the sources show:
    - words they use
    - words they never use

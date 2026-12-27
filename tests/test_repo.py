@@ -83,6 +83,9 @@ class RepoTests(unittest.TestCase):
         mcp = json.loads((ROOT / "mcp.json").read_text(encoding="utf-8"))
         self.assertEqual(mcp["mcpServers"]["attn"]["url"], "https://attnx.io/api/mcp")
         self.assertIn("https://attnx.io/api/mcp", README)
+        tools = (ROOT / "TOOLS.md").read_text(encoding="utf-8")
+        self.assertIn("https://attnx.io/api/mcp", tools)
+        self.assertIn("TOOLS.md", README)
         for name in (
             "fill-my-week",
             "social-content",
@@ -203,6 +206,14 @@ class RepoTests(unittest.TestCase):
         )
         self.assertEqual(json.loads(start_route.stdout)["skill"], "trial-follow-up")
 
+        tools_route = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "route.py"), "--request", "what should I add"],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(json.loads(tools_route.stdout)["skill"], "start-here")
+
     def test_hooks_keep_writes_in_brand_and_register_campaigns(self):
         with tempfile.TemporaryDirectory() as tmp:
             cwd = Path(tmp)
@@ -235,6 +246,16 @@ class RepoTests(unittest.TestCase):
             self.assertEqual(appended.returncode, 0)
             assets = (cwd / "brand" / "assets.md").read_text(encoding="utf-8")
             self.assertIn("./campaigns/social.md", assets)
+
+    def test_tools_guide_is_attn_first(self):
+        tools_path = ROOT / "TOOLS.md"
+        self.assertTrue(tools_path.is_file())
+        tools = tools_path.read_text(encoding="utf-8")
+        self.assertIn("https://attnx.io/api/mcp", tools)
+        self.assertIn("attn Pro", tools)
+        self.assertRegex(tools, r"founder asks")
+        start = (SKILLS / "start-here" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("TOOLS.md", start)
 
     def test_routines_are_draft_only(self):
         for path in (ROOT / "automations").rglob("*.md"):

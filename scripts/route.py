@@ -8,6 +8,7 @@ import json
 import re
 
 ROUTES = (
+    (r"what should i add|which keys|which api|\bstack\b", "start-here"),
     (r"start|where do i|set up (the )?company|brand files", "start-here"),
     (r"voice|sound like|generic", "brand-voice"),
     (r"brand brief|attn brief", "write-my-brand-brief"),

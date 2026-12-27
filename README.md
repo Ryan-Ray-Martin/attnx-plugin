@@ -28,6 +28,8 @@ Sign in with OAuth when the app asks. Setup notes: [docs.attnx.io/mcp-server](ht
 
 Then run `start-here` with the product URL. It writes `./brand/` and names the next skill.
 
+Optional research, ads, and email tools are listed in [TOOLS.md](TOOLS.md). Every skill works with zero extra keys. attn is the required connection.
+
 ## Skills
 
 ### Start here
@@ -138,7 +140,7 @@ Hooks in `automations/hooks/` keep writes inside `./brand/` and `./campaigns/`, 
 
 ## What you need
 
-An attn account at [attnx.io](https://attnx.io). Connect the networks you want in Settings. The agent can list the calendar, save drafts, and publish when the founder asks. Conversions need Pro.
+An attn account at [attnx.io](https://attnx.io). Connect the networks you want in Settings. The agent can list the calendar, save drafts, and publish when the founder asks. Conversions need Pro. Optional keys and the free path for each job are in [TOOLS.md](TOOLS.md).
 
 ## License
 
