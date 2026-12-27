@@ -1,0 +1,9 @@
+name: Northline
+url: https://northline.example
+icp: SaaS founders who review agent drafts before anything goes live
+offer: 14-day trial
+activation_event: first_draft_approved
+networks:
+  - linkedin
+  - x
+  - bluesky
