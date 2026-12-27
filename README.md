@@ -1,12 +1,18 @@
-# attn
+# attn social marketing skills
 
-Connect an agent to the attn social calendar and conversions. The agent writes the copy. attn stores, schedules, publishes, and measures posts, and answers comments, through each network's official API. On Pro, it also records sales and leads and forwards them to ad platforms.
+Skills for a SaaS founder who is CEO. Agents draft, measure, and wait. The founder approves. Social scheduling and publishing go through attn MCP at `https://attnx.io/api/mcp`. Conversions stay on attn Pro.
 
-MCP server: `https://attnx.io/api/mcp` (Streamable HTTP). Sign in with OAuth when the app asks. No local install.
+These skills read `./brand/`, write drafts under `./campaigns/`, and do not publish, send, or spend unless the founder asks.
 
 ## Install
 
-Paste this into any MCP client that supports Streamable HTTP:
+Any agent (Claude Code, Codex, Cursor, and others):
+
+```
+npx skills add Ryan-Ray-Martin/attnx-plugin
+```
+
+Cursor, Claude, and Codex can also add this repo as a plugin. The MCP server is Streamable HTTP:
 
 ```json
 {
@@ -18,41 +24,125 @@ Paste this into any MCP client that supports Streamable HTTP:
 }
 ```
 
-Then sign in and approve the workspace. Setup for Claude, ChatGPT, Cursor, and other apps is at [docs.attnx.io/mcp-server](https://docs.attnx.io/mcp-server).
+Sign in with OAuth when the app asks. Setup notes: [docs.attnx.io/mcp-server](https://docs.attnx.io/mcp-server).
+
+Then run `start-here` with the product URL. It writes `./brand/` and names the next skill.
 
 ## Skills
 
-Calendar:
+### Start here
 
-- `fill-my-week`
-- `write-my-brand-brief`
-- `review-my-growth`
-- `reuse-my-best-post`
-- `find-my-best-posts`
+| Skill | What it does |
+| --- | --- |
+| `start-here` | Reads the product site, writes `./brand/`, and routes the next job |
+| `brand-voice` | Builds a voice profile from the site, docs, and recent posts |
+| `positioning-angles` | Names the ICP, alternatives, promise, and trial or demo offer |
+| `audience-research` | Mines G2, Reddit, docs, and notes for buyer language |
+| `competitive-intel` | Tears down named SaaS rivals and watches what changed |
+| `run-the-company` | Writes the weekly CEO brief: shipped, grew, needs approval |
 
-Comments and messages (Bluesky, Mastodon, YouTube):
+### Calendar and attn
 
-- `answer-my-comments`
-- `answer-my-messages`
-- `set-up-comment-automations`
+| Skill | What it does |
+| --- | --- |
+| `fill-my-week` | Drafts one attn post for each open slot this week |
+| `write-my-brand-brief` | Saves the attn brand brief after the founder approves it |
+| `review-my-growth` | Reviews attn growth for the last 30 days |
+| `reuse-my-best-post` | Adapts the best recent post for other networks |
+| `find-my-best-posts` | Ranks published posts by the numbers attn has |
 
-Developers:
+### Comments and messages
 
-- `set-up-webhooks`
+| Skill | What it does |
+| --- | --- |
+| `answer-my-comments` | Drafts comment replies and sends them after approval |
+| `answer-my-messages` | Drafts DM answers and sends them after approval |
+| `set-up-comment-automations` | Sets keyword replies after the founder confirms the wording |
 
-Conversions API:
+### Get found
 
-- `set-up-conversions`
-- `send-a-conversion`
-- `add-conversions-to-my-app`
-- `review-my-conversions`
-- `create-a-tracking-link`
-- `send-an-agentic-order`
-- `forward-segment-events`
+| Skill | What it does |
+| --- | --- |
+| `keyword-research` | Maps SaaS search topics into a short plan |
+| `seo-content` | Drafts one docs page, comparison, or guide |
+| `programmatic-seo` | Plans integration or comparison pages from real data |
+| `ai-search` | Checks whether AI answers name the product |
+| `site-audit` | Ranks indexing and crawler fixes by signup impact |
+
+### Get chosen
+
+| Skill | What it does |
+| --- | --- |
+| `landing-page` | Drafts a trial or demo page for one ICP |
+| `direct-response-copy` | Writes headlines and page copy with a claim gate |
+| `lead-magnet` | Designs a template, calculator, checklist, or teardown |
+| `signup-screen-check` | Checks the mobile first screen for promise, proof, and CTA |
+
+### Acquire and measure
+
+| Skill | What it does |
+| --- | --- |
+| `paid-ads` | Drafts a paid test with UTMs and a kill rule |
+| `meta-ads` | Drafts a paused Meta campaign and checks attn tracking |
+| `creative` | Writes ad and social creative briefs |
+| `google-ads-tracking` | Makes Google Ads count trials, signups, and paid conversions |
+| `ads-incrementality-check` | Designs a pause test against signup and trial logs |
+| `performance-review` | Writes the monthly keep, cut, and test review |
+
+### Bring them back
+
+| Skill | What it does |
+| --- | --- |
+| `email-sequences` | Drafts welcome, trial activation, launch, and failed-payment email |
+| `newsletter` | Drafts an edition from real shipped work |
+| `trial-follow-up` | Drafts follow-up for demo requests and stalled trials |
+
+### Content the founder ships
+
+| Skill | What it does |
+| --- | --- |
+| `social-content` | Drafts native posts, then offers attn scheduling |
+| `content-atomizer` | Turns one asset into network-native drafts |
+| `long-form-article` | Drafts a long guide with named sources |
+| `ship-notes-to-posts` | Turns releases and commits into build-in-public drafts |
+
+### Developers and conversions
+
+| Skill | What it does |
+| --- | --- |
+| `set-up-webhooks` | Sends attn events to the founder's server |
+| `set-up-conversions` | Sets up the attn Pro tag, rules, and a test conversion |
+| `send-a-conversion` | Records a trial, signup, lead, or sale |
+| `add-conversions-to-my-app` | Adds the tag and a shared event id to a codebase |
+| `review-my-conversions` | Explains gaps between backend, attn, and ad numbers |
+| `create-a-tracking-link` | Creates an attn tracking link and postback |
+| `send-an-agentic-order` | Records an agent checkout or assistant referral |
+| `forward-segment-events` | Forwards Segment or RudderStack events to attn |
+
+## Automations
+
+Routines and workflows write drafts only. The first line of every scheduled output is `DRAFT — human review required`.
+
+- Weekly: `automations/routines/weekly-content-ritual.md`
+- Weekly: `automations/routines/weekly-competitor-watch.md`
+- Biweekly: `automations/routines/ai-citation-monitor.md`
+- Monthly: `automations/routines/monthly-brand-health.md`
+- `automations/workflows/full-funnel-build.md`
+- `automations/workflows/campaign-fanout.md`
+
+Hooks in `automations/hooks/` keep writes inside `./brand/` and `./campaigns/`, and append campaign files to `./brand/assets.md`.
+
+## Example
+
+`examples/sample-saas/` holds a sample company, Northline, with brand files and draft output.
 
 ## What you need
 
-An attn account at [attnx.io](https://attnx.io). Connect the networks you want in Settings. The agent can then list the calendar, save drafts, and publish when you ask. Conversions need Pro.
+An attn account at [attnx.io](https://attnx.io). Connect the networks you want in Settings. The agent can list the calendar, save drafts, and publish when the founder asks. Conversions need Pro.
+
+## License
+
+MIT. See `LICENSE` and `NOTICE`.
 
 ## Privacy
 

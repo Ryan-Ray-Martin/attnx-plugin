@@ -1,7 +1,7 @@
 {
   "name": "attn",
-  "version": "1.2.0",
-  "description": "Draft, schedule, and publish social posts, and send conversions, from an agent.",
+  "version": "2.0.0",
+  "description": "SaaS marketing skills for a founder and agents. Draft through attn and wait for approval.",
   "author": {
     "name": "attn",
     "email": "support@attnx.io"
@@ -9,7 +9,7 @@
   "homepage": "https://docs.attnx.io/mcp-server",
   "repository": "https://github.com/Ryan-Ray-Martin/attnx-plugin",
   "license": "MIT",
-  "keywords": ["social", "calendar", "mcp", "publishing", "conversions"],
+  "keywords": ["social", "calendar", "mcp", "publishing", "conversions", "saas", "marketing"],
   "logo": "assets/logo.svg",
   "mcpServers": "./mcp.json"
 }
